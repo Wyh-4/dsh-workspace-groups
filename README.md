@@ -56,7 +56,7 @@ config:
 dsh plugin --profile dev add E:\path\to\workspace-groups
 
 # GitHub（钉死精确 commit，推荐）
-dsh plugin --profile web add github:Wyh-4/dsh-workspace-groups#<commit>
+dsh plugin --profile web add github:Wyh-4/dsh-workspace-groups#59bedec5e7034349723ea7d22bbc3bb1bfc182c2
 
 # npm（钉死精确版本）
 dsh plugin --profile web add --save-exact dsh-workspace-groups@0.1.0

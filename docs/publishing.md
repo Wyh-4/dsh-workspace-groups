@@ -55,7 +55,7 @@ git rev-parse HEAD
 别人就能装到**你验证过的那个版本**，而不是随时会变的默认分支：
 
 ```sh
-dsh plugin --profile web add github:Wyh-4/dsh-workspace-groups#<commit>
+dsh plugin --profile web add github:Wyh-4/dsh-workspace-groups#59bedec5e7034349723ea7d22bbc3bb1bfc182c2
 ```
 
 ## 发布到 npm
