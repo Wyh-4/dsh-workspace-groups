@@ -1,0 +1,22 @@
+# dsh-workspace-groups bundle patch: mounts the plugin into the host composition
+# of a dsh profile. The plugin adds one host-side storage service (the group
+# assignment file) and one client component that renders the group tree in the
+# left sidebar. It never touches project paths or the filesystem layout of the
+# workspaces it groups.
+#
+# Install: `dsh plugin --profile <name> add <this package>` (npm, a git spec, or
+# a local path). `dsh plugin` pnpm-installs the package into the profile and
+# reconciles it into the profile's `dsh.profile.bundles` layer list.
+- insert:
+    - id: workspace-groups
+      # Node-resolvable package name — must stay in sync with package.json `name`.
+      name: 'dsh-workspace-groups'
+      config:
+        # Group assignments live under $DSH_HOME/storages/<groupsFile>.
+        # Only workspace ids are stored; workspace paths and titles stay owned by
+        # the host's own workspace registry.
+        groupsFile: workspace-groups.json
+        # 'groups' (default) replaces the host's flat workspace list in the left
+        # sidebar with the grouped tree; 'native' keeps the host's own list and
+        # leaves grouping to the dedicated panel only.
+        sidebar: groups

@@ -1,0 +1,68 @@
+{
+  "name": "dsh-workspace-groups",
+  "version": "0.1.0",
+  "description": "Virtual grouping layer for DeepSeek Harness workspaces: drag projects into one-level groups in the left sidebar. Groups are view-only metadata; project paths are never changed.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "docs",
+    "tests",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "dsh-workspace-groups contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wyh-4/dsh-workspace-groups.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Wyh-4/dsh-workspace-groups/issues"
+  },
+  "homepage": "https://github.com/Wyh-4/dsh-workspace-groups#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "latest"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "workspace",
+    "grouping",
+    "sidebar"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2",
+    "node": "^22.19.0 || >=24"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ],
+      "platform": "web"
+    }
+  }
+}
